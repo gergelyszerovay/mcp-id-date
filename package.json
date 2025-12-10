@@ -1,0 +1,91 @@
+{
+  "name": "@gergelyszerovay/mcp-id-date",
+  "version": "0.0.1",
+  "description": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gergelyszerovay/mcp-id-date.git"
+  },
+  "type": "module",
+  "bin": {
+    "mcp-id-date": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "pnpm pkgroll",
+    "build-watch": "pnpm pkgroll --watch",
+    "dev-sse": "pnpm exec tsx --tsconfig ./tsconfig.json src/index.ts --enableHttpTransport=true --enableStdioTransport=false --enableRestServer=true --mcpHttpPort=3003",
+    "dev-sse-watch": "pnpm exec tsx watch --tsconfig ./tsconfig.json src/index.ts --enableHttpTransport=true --enableStdioTransport=false --enableRestServer=true --mcpHttpPort=3003",
+    "dev-stdio": "pnpm exec tsx src/index.ts --enableHttpTransport=false --enableStdioTransport=true --enableRestServer=true",
+    "dev-watch-stdio": "pnpm exec tsx watch src/index.ts --enableHttpTransport=false --enableStdioTransport=true --enableRestServer=true",
+    "inspector": "pnpm mcp-inspector http://localhost:3100",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit -p ./tsconfig.app.json",
+    "tsc-watch": "tsc --watch --noEmit",
+    "test": "echo \"There are no tests yet\" && exit 1",
+    "lint": "pnpm exec eslint ./src --ext .ts",
+    "lint:fix": "pnpm exec eslint ./src --ext .ts --fix",
+    "prettier": "pnpm exec prettier ./src --write",
+    "madge": "pnpm exec madge --ts-config ./tsconfig.app.json --circular ./src/index.ts",
+    "build-and-copy": "pnpm pkgroll && cp -r dist ./.transport/latest/mcp-id-date/ && cp package.json ./.transport/latest/mcp-id-date/ && cd ./.transport/latest/mcp-id-date && pnpm install --prod"
+  },
+  "keywords": [
+    "mcp",
+    "typescript",
+    "ai",
+    "claude"
+  ],
+  "author": "",
+  "dependencies": {
+    "@asteasolutions/zod-to-openapi": "^7.3.0",
+    "@modelcontextprotocol/sdk": "latest",
+    "cheerio": "^1.1.2",
+    "express": "^4.21.2",
+    "glob": "^11.0.1",
+    "globals": "^16.2.0",
+    "gray-matter": "^4.0.3",
+    "meow": "^13.2.0",
+    "minimatch": "^10.0.1",
+    "openapi3-ts": "^4.4.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.24.2",
+    "zod-to-json-schema": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.25.1",
+    "@gergelyszerovay/eslint-plugin-path-boundary-imports": "1.0.6",
+    "@modelcontextprotocol/inspector": "^0.4.1",
+    "@softarc/eslint-plugin-sheriff": "0.18.0",
+    "@softarc/sheriff-core": "0.18.0",
+    "@types/diff": "^7.0.1",
+    "@types/express": "^5.0.0",
+    "@types/find-package-json": "^1.2.6",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "latest",
+    "@types/swagger-ui-express": "^4.1.8",
+    "eslint": "9.25.1",
+    "eslint-cli": "1.1.1",
+    "eslint-plugin-import": "2.31.0",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "eslint-plugin-react-refresh": "0.4.19",
+    "globals": "16.0.0",
+    "husky": "9.1.7",
+    "lint-staged": "15.5.1",
+    "madge": "8.0.0",
+    "pkgroll": "^2.10.0",
+    "prettier": "3.5.3",
+    "prettier-plugin-organize-imports": "4.1.0",
+    "taze": "19.0.4",
+    "tsx": "^4.19.2",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.31.0"
+  },
+  "packageManager": "pnpm@9.15.0+sha512.76e2379760a4328ec4415815bcd6628dee727af3779aaa4c914e3944156c4299921a89f976381ee107d41f12cfa4b66681ca9c718f0668fa0831ed4c6d8ba56c",
+  "files": [
+    "dist",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ]
+}
